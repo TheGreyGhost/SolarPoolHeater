@@ -287,37 +287,31 @@ void executeCommand(char command[], Print *replyConsole)
       break;
     }
     case 's': {
-      switch (command[1]) {
-        case 'r': {
-          commandIsValid = true;
-          resetPumpErrors();
-          break;
-        }
-
-        case '\0': {
-          commandIsValid = true;
-          replyConsole->print("solar intensity:"); 
-            if (solarIntensityReadingInvalid) {
-              replyConsole->println("INVALID");
-            } else {
-              replyConsole->println(smoothedSolarIntensity.getEWMA());
-            }
-          replyConsole->print("cumulative insolation:"); replyConsole->println(cumulativeInsolation);
-          replyConsole->print("surge tank level:"); replyConsole->println(surgeTankLevelOK ? "OK" : "LOW");
-          replyConsole->print("pump state:");
-          replyConsole->print(getCurrentPumpStateLabel());
-          replyConsole->print("["); replyConsole->print(getPumpState()); replyConsole->println("]");
-          replyConsole->print("cumulative pump runtime (s):"); replyConsole->println(pumpRuntimeSeconds);
-          replyConsole->print("last sampled pool temperature (C):"); 
-          if (lastSampledPoolTemperatureIsValid) {
-            replyConsole->print(lastSampledPoolTemperature);
-            replyConsole->print(" at ");
-            printDateTimeWithZoneConversion(*replyConsole, lastSamplePoolTemperatureTime, currentTimeZoneSeconds);           
+      if (command[1] == 'r') {
+        commandIsValid = true;
+        resetPumpErrors();
+      } else if(isspace(command[1])) {
+        commandIsValid = true;
+        replyConsole->print("solar intensity:"); 
+          if (solarIntensityReadingInvalid) {
+            replyConsole->println("INVALID");
           } else {
-            replyConsole->println("not valid");
+            replyConsole->println(smoothedSolarIntensity.getEWMA());
           }
-          break;
-        }  
+        replyConsole->print("cumulative insolation:"); replyConsole->println(cumulativeInsolation);
+        replyConsole->print("surge tank level:"); replyConsole->println(surgeTankLevelOK ? "OK" : "LOW");
+        replyConsole->print("pump state:");
+        replyConsole->print(getCurrentPumpStateLabel());
+        replyConsole->print("["); replyConsole->print(getPumpState()); replyConsole->println("]");
+        replyConsole->print("cumulative pump runtime (s):"); replyConsole->println(pumpRuntimeSeconds);
+        replyConsole->print("last sampled pool temperature (C):"); 
+        if (lastSampledPoolTemperatureIsValid) {
+          replyConsole->print(lastSampledPoolTemperature);
+          replyConsole->print(" at ");
+          printDateTimeWithZoneConversion(*replyConsole, lastSamplePoolTemperatureTime, currentTimeZoneSeconds);           
+        } else {
+          replyConsole->println("not valid");
+        }
       }
       break;
     }

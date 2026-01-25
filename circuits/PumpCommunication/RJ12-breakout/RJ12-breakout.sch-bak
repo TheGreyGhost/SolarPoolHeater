@@ -1,0 +1,153 @@
+EESchema Schematic File Version 4
+EELAYER 30 0
+EELAYER END
+$Descr A4 11693 8268
+encoding utf-8
+Sheet 1 1
+Title ""
+Date ""
+Rev ""
+Comp ""
+Comment1 ""
+Comment2 ""
+Comment3 ""
+Comment4 ""
+$EndDescr
+$Comp
+L Connector:RJ12 J2
+U 1 1 672A028C
+P 5875 2775
+F 0 "J2" H 5932 3342 50  0000 C CNN
+F 1 "RJ12" H 5932 3251 50  0000 C CNN
+F 2 "" V 5875 2800 50  0001 C CNN
+F 3 "~" V 5875 2800 50  0001 C CNN
+	1    5875 2775
+	1    0    0    -1  
+$EndComp
+$Comp
+L Connector:RJ12 J1
+U 1 1 672A0FF1
+P 3475 2800
+F 0 "J1" H 3532 3367 50  0000 C CNN
+F 1 "RJ12" H 3532 3276 50  0000 C CNN
+F 2 "" V 3475 2825 50  0001 C CNN
+F 3 "~" V 3475 2825 50  0001 C CNN
+	1    3475 2800
+	1    0    0    -1  
+$EndComp
+$Comp
+L Connector_Generic:Conn_01x06 J3
+U 1 1 672A2618
+P 4925 1675
+F 0 "J3" H 5005 1667 50  0000 L CNN
+F 1 "Conn_01x06" H 5005 1576 50  0000 L CNN
+F 2 "" H 4925 1675 50  0001 C CNN
+F 3 "~" H 4925 1675 50  0001 C CNN
+	1    4925 1675
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	3875 2500 4725 2500
+Wire Wire Line
+	4725 2500 4725 2175
+Wire Wire Line
+	4725 2175 6475 2175
+Wire Wire Line
+	6475 2175 6475 2475
+Wire Wire Line
+	6475 2475 6275 2475
+Connection ~ 4725 2175
+Wire Wire Line
+	4725 2175 4725 1975
+Wire Wire Line
+	3875 2600 4550 2600
+Wire Wire Line
+	4550 2600 4550 1875
+Wire Wire Line
+	4550 1875 4725 1875
+Wire Wire Line
+	4725 1775 4300 1775
+Wire Wire Line
+	4300 1775 4300 2700
+Wire Wire Line
+	4300 2700 3875 2700
+Wire Wire Line
+	4725 1675 4125 1675
+Wire Wire Line
+	4125 1675 4125 2775
+Wire Wire Line
+	4125 2800 3875 2800
+Wire Wire Line
+	4725 1575 4025 1575
+Wire Wire Line
+	4025 2900 3875 2900
+Wire Wire Line
+	4725 1475 3975 1475
+Wire Wire Line
+	3975 1475 3975 3000
+Wire Wire Line
+	3975 3000 3875 3000
+Wire Wire Line
+	3975 3000 3975 3050
+Wire Wire Line
+	3975 3050 5175 3050
+Wire Wire Line
+	5175 3050 5175 3750
+Wire Wire Line
+	5175 3750 6750 3750
+Wire Wire Line
+	6750 3750 6750 2975
+Wire Wire Line
+	6750 2975 6275 2975
+Connection ~ 3975 3000
+Wire Wire Line
+	6275 2875 6450 2875
+Wire Wire Line
+	6450 2875 6450 3275
+Wire Wire Line
+	6450 3275 5425 3275
+Wire Wire Line
+	5425 3275 5425 2850
+Wire Wire Line
+	5425 2850 4025 2850
+Wire Wire Line
+	4025 1575 4025 2850
+Connection ~ 4025 2850
+Wire Wire Line
+	4025 2850 4025 2900
+Wire Wire Line
+	4125 2775 5500 2775
+Wire Wire Line
+	5500 2775 5500 3150
+Wire Wire Line
+	5500 3150 6350 3150
+Wire Wire Line
+	6350 3150 6350 2775
+Wire Wire Line
+	6350 2775 6275 2775
+Connection ~ 4125 2775
+Wire Wire Line
+	4125 2775 4125 2800
+Wire Wire Line
+	6350 2675 6350 2300
+Wire Wire Line
+	6350 2300 5300 2300
+Wire Wire Line
+	5300 2300 5300 2700
+Wire Wire Line
+	5300 2700 4300 2700
+Wire Wire Line
+	6275 2675 6350 2675
+Connection ~ 4300 2700
+Wire Wire Line
+	5150 2600 5150 2250
+Wire Wire Line
+	5150 2250 6425 2250
+Wire Wire Line
+	6425 2250 6425 2575
+Wire Wire Line
+	6425 2575 6275 2575
+Wire Wire Line
+	4550 2600 5150 2600
+Connection ~ 4550 2600
+$EndSCHEMATC

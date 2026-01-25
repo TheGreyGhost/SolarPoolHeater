@@ -103,6 +103,8 @@ void updateStatusLEDisr();
 void setupSystemStatus()
 {
   pinStatusLED.mode(OUTPUT);
+  pinMode(DIGPIN_STATUS_RESET, INPUT_PULLUP);
+
   serialConsole = new OutputDestinationSerial();
   console = serialConsole;
   //  consoleInput = &Serial;
@@ -116,6 +118,10 @@ void tickStatusLEDsequence();
 void tickSystemStatus()
 {
   tickStatusLEDsequence();
+  bool statusResetPin = (digitalRead(DIGPIN_STATUS_RESET) == LOW);
+  if (statusResetPin == true) {
+    resetPumpErrors();
+  }
 }
 
 bool shutdownErrorsPresent()
@@ -125,9 +131,9 @@ bool shutdownErrorsPresent()
       return true;
     }
   }
-  if (logfileStatus != LFS_OK) {
-    return true;
-  }
+//  if (logfileStatus != LFS_OK) { // do not shut down for this error
+//    return true;
+//  }
   if (assertFailureCode != 0) {
     return true;
   }
