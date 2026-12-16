@@ -7,11 +7,14 @@ PromptAsynchronousYesNo::PromptAsynchronousYesNo(String prompt) {
   m_interactivepausefound = false;
   m_prompt = String(prompt + "(y/n)\n");
   m_promptPrintStartIdx = 0;
-  SendPromptNonBlocking();
+  SendPromptNonBlockingAndCheckIfComplete();
 }
 
 PromptAsynchronousYesNo::PromptAnswers PromptAsynchronousYesNo::checkForAnswer() {
   const long INTERACTIVE_PAUSE_DURATION_MILLIS = 500;  // wait this long after printing the prompt for a pause in the response.
+  bool complete = SendPromptNonBlockingAndCheckIfComplete();
+  if (!complete) return NO_ANSWER_YET;
+  
   if (!m_interactivePauseFound) {
     if (Serial.available()) {
       while (Serial.available()) Serial.read();
@@ -21,7 +24,6 @@ PromptAsynchronousYesNo::PromptAnswers PromptAsynchronousYesNo::checkForAnswer()
     m_interactivePauseFound = (millis() - m_timeOfLastResponseMillis) > INTERACTIVE_PAUSE_DURATION_MILLIS;
     if (!m_interactivePauseFound) return NO_ANSWER_YET;
   }
-  SendPromptNonBlocking();
 
   int response;
   bool no, yes;
@@ -38,13 +40,14 @@ PromptAsynchronousYesNo::PromptAnswers PromptAsynchronousYesNo::checkForAnswer()
   return NO_ANSWER_YET;
 }
 
-void PromptAsynchronousYesNo::SendPromptNonBlocking() {
+bool PromptAsynchronousYesNo::SendPromptNonBlockingAndCheckIfComplete() {
   int bytesToSend = m_prompt.length() - m_promptPrintStartIdx;
-  if (bytesToSend <= 0) return;
+  if (bytesToSend <= 0) return true;
   int bytesAvailable = Serial.availableForWrite(); // Check how many bytes we can write without blocking
   bytesToSend = (bytesAvailable < bytesToSend) ? bytesAvailable : bytesToSend;
   Serial.print(m_prompt.substring(m_promptPrintStartIdx, bytesToSend)); 
   m_promptPrintStartIdx += bytesToSend;
+  return (m_promptPrintStartIdx < m_prompt.length());
 }
 
 String PromptAsynchronousYesNo::m_prompt;

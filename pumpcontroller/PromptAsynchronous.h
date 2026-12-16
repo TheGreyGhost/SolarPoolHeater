@@ -36,7 +36,7 @@ private:
   bool m_interactivepausefound;
   long m_timeOfLastResponseMillis;
     
-  void SendPromptNonBlocking();
+  bool SendPromptNonBlockingAndCheckIfComplete();  // returns true if complete
 };
 
 #endif
