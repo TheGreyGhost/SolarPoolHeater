@@ -2,8 +2,9 @@
 #include <Arduino.h>
 #include <WiFi.h>
 #include <Preferences.h>
-#include <ICMPPing.h>
-#include <util.h>
+#include "PromptAsynchronous.h"
+//#include <ICMPPing.h>
+//#include <util.h>
 
 Preferences preferences;
 
@@ -55,8 +56,14 @@ void promptForNewWiFiCredentials() {
   Serial.print("New SSID:[");  Serial.print(newSSID);  Serial.println("]");
   Serial.print("New Password:[");  Serial.print(newPassword);  Serial.println("]");
 
-  bool yes = askUserConfirmYesOrNo("OK?");
-  if (yes) {
+
+  PromptAsynchronousYesNo prompt = PromptAsynchronousYesNo("OK?");
+  PromptAsynchronousYesNo::PromptAnswers answer;
+  do {
+    answer = prompt.checkForAnswer();
+  } while (answer == PromptAsynchronousYesNo::NO_ANSWER_YET);
+
+  if (answer == PromptAsynchronousYesNo::YES) {
     writeNewWiFiCredentials(newSSID, newPassword);
   }
 }

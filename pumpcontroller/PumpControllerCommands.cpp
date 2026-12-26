@@ -1,7 +1,7 @@
 
 #include <ctype.h>
 #include "PumpControllerCommands.h"
-// #include "SystemStatus.h"
+ #include "SystemStatus.h"
 // #include "Datalog.h"
 // #include "RealTimeClock.h"
 // #include "TemperatureProbes.h"
@@ -278,7 +278,7 @@ void executeCommand(char command[], Print *replyConsole)
       // replyConsole->println("!t = toggle echo of temp probe readings");
       break;
     }
-    case 'w' : {}
+    case 'w' : {
         //   commandIsValid = firstLetterD(command, replyConsole);
       break;
     }
@@ -401,7 +401,7 @@ void executeCommand(char command[], Print *replyConsole)
     //     }
     //   }
     //   break;
-    }
+    // }
     default: {
       break;
     }
@@ -455,7 +455,7 @@ void parseIncomingInput(char command[], int bufferlen, Print *replyConsole)
   } else {
     end = (char *)memchr(command, '\0', bufferlen);
     if (NULL == end) {
-      replyConsole->println("Program error: missing terminating null"));
+      replyConsole->println("Program error: missing terminating null");
       return;
     }
     shorter = (char *)strpbrk(command, "\n\r"); // find first null, 0x0a or 0x0d

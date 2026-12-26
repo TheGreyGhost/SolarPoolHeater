@@ -2,6 +2,7 @@
 #include <WiFi.h>
 #include "WiFiCommunications.h"
 #include "PumpControllerCommands.h"
+#include "PromptAsynchronous.h"
 
 //#include <PubSubClient.h>
 
@@ -23,17 +24,29 @@ WiFiClient espClient;
 //     }
 //   }
 // }
+PromptAsynchronousYesNo prompt;
 
 void setup() {
   
   Serial.begin(115200);
+
+  prompt.newPrompt("first test passed?");
   // Enable Station Interface
-  WiFi.STA.begin();
-  ScanWiFiAllBands();
+  // WiFi.STA.begin();
+  // ScanWiFiAllBands();
 }
 
 void loop() {
-  System.println("")
+  PromptAsynchronousYesNo::PromptAnswers answer = prompt.checkForAnswer();
+  if (answer == PromptAsynchronousYesNo::YES) {
+    Serial.println("You answered yes.");
+  } else if (answer == PromptAsynchronousYesNo::NO) {
+    Serial.println("You answered no.");
+  } else {
+    return;
+  } 
+  prompt.newPrompt("next test passed?");
+ // system.println("")
 }
 
 // void setup() {
